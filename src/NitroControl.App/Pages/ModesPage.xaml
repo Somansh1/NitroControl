@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NitroControl_App.Pages.ModesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:NitroControl_App.Controls"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="36" Spacing="24">
+
+            <!-- Header: Full-width identity -->
+            <StackPanel Spacing="4">
+                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.ModelName, Mode=OneWay}" />
+                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.CpuName, Mode=OneWay}" />
+                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.GpuName, Mode=OneWay}" />
+            </StackPanel>
+
+            <!-- Error Message -->
+            <InfoBar IsOpen="{x:Bind ViewModel.ErrorMessage, Converter={StaticResource StringToBoolConverter}, Mode=OneWay}"
+                     Severity="Error"
+                     Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
+
+            <!-- Controls Row: Fan Mode -->
+            <Grid>
+                <!-- Fan Mode Card -->
+                <Border HorizontalAlignment="Left"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Fan Mode" 
+                                   Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ToggleButton Content="Auto" 
+                                          Width="90"
+                                          IsChecked="{x:Bind ViewModel.IsFanModeAuto, Mode=OneWay}" 
+                                          Command="{x:Bind ViewModel.SetFanModeCommand}" 
+                                          CommandParameter="Auto"/>
+                            <ToggleButton Content="Max" 
+                                          Width="90"
+                                          IsChecked="{x:Bind ViewModel.IsFanModeMax, Mode=OneWay}" 
+                                          Command="{x:Bind ViewModel.SetFanModeCommand}" 
+                                          CommandParameter="Max"/>
+                            <ToggleButton Content="Custom" 
+                                          Width="90"
+                                          IsChecked="{x:Bind ViewModel.IsFanModeCustom, Mode=OneWay}" 
+                                          Command="{x:Bind ViewModel.SetFanModeCommand}" 
+                                          CommandParameter="Custom"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+    <!-- Fan Curves: Always visible, greyed out when not Custom -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20"
+                    IsHitTestVisible="{x:Bind ViewModel.IsFanModeCustom, Mode=OneWay}"
+                    Opacity="{x:Bind ViewModel.FanCurveOpacity, Mode=OneWay}">
+                <StackPanel Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Custom Fan Curves" 
+                                   Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                        <TextBlock Text="(Active only in Custom mode)"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Visibility="{x:Bind ViewModel.IsFanModeNotCustom, Mode=OneWay}"/>
+                    </StackPanel>
+                    <TextBlock Text="Double-click to add a point · Right-click to remove · Drag to adjust" 
+                               Style="{StaticResource CaptionTextBlockStyle}" 
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <Grid ColumnSpacing="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <!-- CPU Curve -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="CPU Fan" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                            <controls:FanCurveEditor Curve="{x:Bind ViewModel.CpuCurve, Mode=OneWay}" CurveChanged="FanCurveEditor_CurveChanged" />
+                        </StackPanel>
+                        <!-- GPU Curve -->
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <TextBlock Text="GPU Fan" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                            <controls:FanCurveEditor Curve="{x:Bind ViewModel.GpuCurve, Mode=OneWay}" CurveChanged="FanCurveEditor_CurveChanged" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

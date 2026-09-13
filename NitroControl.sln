@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2932D925-7E16-4E34-A93B-E124F4FD6A49}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroControl.Hardware", "src\NitroControl.Hardware\NitroControl.Hardware.csproj", "{BB8F939C-3856-425D-8994-5CA20200C7BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroControl.Core", "src\NitroControl.Core\NitroControl.Core.csproj", "{115FAE37-FAFE-430B-87AA-3306A7C5FC1A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F04150E8-0F13-4D1B-8DF2-65CEA0770B17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroControl.Core.Tests", "tests\NitroControl.Core.Tests\NitroControl.Core.Tests.csproj", "{95D3CE2B-1BC7-4318-A368-BFBDBF4634D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroControl.Hardware.Tests", "tests\NitroControl.Hardware.Tests\NitroControl.Hardware.Tests.csproj", "{EB44A8AF-25BF-4DE4-8793-500BB39DF6D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroControl.App", "src\NitroControl.App\NitroControl.App.csproj", "{228700A4-5ACF-4BB4-B3B1-725693BF8DFD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB8F939C-3856-425D-8994-5CA20200C7BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB8F939C-3856-425D-8994-5CA20200C7BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB8F939C-3856-425D-8994-5CA20200C7BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB8F939C-3856-425D-8994-5CA20200C7BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{115FAE37-FAFE-430B-87AA-3306A7C5FC1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{115FAE37-FAFE-430B-87AA-3306A7C5FC1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{115FAE37-FAFE-430B-87AA-3306A7C5FC1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{115FAE37-FAFE-430B-87AA-3306A7C5FC1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{95D3CE2B-1BC7-4318-A368-BFBDBF4634D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95D3CE2B-1BC7-4318-A368-BFBDBF4634D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95D3CE2B-1BC7-4318-A368-BFBDBF4634D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95D3CE2B-1BC7-4318-A368-BFBDBF4634D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB44A8AF-25BF-4DE4-8793-500BB39DF6D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB44A8AF-25BF-4DE4-8793-500BB39DF6D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB44A8AF-25BF-4DE4-8793-500BB39DF6D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB44A8AF-25BF-4DE4-8793-500BB39DF6D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{228700A4-5ACF-4BB4-B3B1-725693BF8DFD}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{228700A4-5ACF-4BB4-B3B1-725693BF8DFD}.Debug|Any CPU.Build.0 = Debug|x86
+		{228700A4-5ACF-4BB4-B3B1-725693BF8DFD}.Release|Any CPU.ActiveCfg = Release|x86
+		{228700A4-5ACF-4BB4-B3B1-725693BF8DFD}.Release|Any CPU.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{BB8F939C-3856-425D-8994-5CA20200C7BA} = {2932D925-7E16-4E34-A93B-E124F4FD6A49}
+		{115FAE37-FAFE-430B-87AA-3306A7C5FC1A} = {2932D925-7E16-4E34-A93B-E124F4FD6A49}
+		{95D3CE2B-1BC7-4318-A368-BFBDBF4634D3} = {F04150E8-0F13-4D1B-8DF2-65CEA0770B17}
+		{EB44A8AF-25BF-4DE4-8793-500BB39DF6D8} = {F04150E8-0F13-4D1B-8DF2-65CEA0770B17}
+		{228700A4-5ACF-4BB4-B3B1-725693BF8DFD} = {2932D925-7E16-4E34-A93B-E124F4FD6A49}
+	EndGlobalSection
+EndGlobal

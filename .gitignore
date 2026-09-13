@@ -1,0 +1,41 @@
+# .NET / Visual Studio
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.log
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+# Agent / Scratch files
+.agent/
+scratch/
+
+# Testing
+*.coverage
+*.coveragexml
+TestResult/
+TestResults/
+*.runsettings
+
+# IDE
+.idea/
+*.swp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

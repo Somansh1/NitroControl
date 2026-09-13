@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NitroControl_App.Pages.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NitroControl_App.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="36">
+        <StackPanel Spacing="24">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <Image Source="ms-appx:///Assets/AppIcon.ico" Width="64" Height="64" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="NitroControl" />
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="Version 1.0.0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" MaxWidth="600" HorizontalAlignment="Left">
+                NitroControl is an advanced, lightweight telemetry and fan tuning utility designed for Acer Nitro laptops. It allows you to monitor your hardware metrics in real-time, override stock fan curves with precise manual control, and conduct thermal stress testing—all without interfering with external power management tools like ThrottleStop.
+            </TextBlock>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16"
+                    MaxWidth="600"
+                    HorizontalAlignment="Left">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Features" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="• Precise manual fan curve tuning for CPU &amp; GPU" />
+                    <TextBlock Text="• Independent Max and Auto cooling modes" />
+                    <TextBlock Text="• Real-time high-resolution telemetry" />
+                    <TextBlock Text="• Integrated CPU stress testing for curve calibration" />
+                    <TextBlock Text="• Background monitoring and system tray operation" />
+                </StackPanel>
+            </Border>
+            
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}" MaxWidth="600" HorizontalAlignment="Left">
+                Developed as an open-source personal project to offer lightweight, performant, and reliable hardware control without the bloat of manufacturer utilities.
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</Page>

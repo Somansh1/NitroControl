@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NitroControl.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "NitroControl.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
